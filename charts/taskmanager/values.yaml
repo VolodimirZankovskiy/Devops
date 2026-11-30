@@ -9,7 +9,7 @@ metrics:
 
 api:
   replicaCount: 5
-  failRate: "0"
+  failRate: "0.5"
   rollout:
     enabled: true
     analysis:
