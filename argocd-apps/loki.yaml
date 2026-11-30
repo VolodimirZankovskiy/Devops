@@ -33,7 +33,6 @@ spec:
         resultsCache: { enabled: false }
         lokiCanary: { enabled: false }
         test: { enabled: false }
-        minio: { enabled: false }
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring
