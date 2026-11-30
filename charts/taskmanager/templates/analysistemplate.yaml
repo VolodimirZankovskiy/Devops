@@ -1,0 +1,21 @@
+{{- if .Values.api.rollout.analysis.enabled }}
+{{- $sel := .Values.api.rollout.analysis.selector }}
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: {{ include "taskmanager.fullname" . }}-success-rate
+spec:
+  metrics:
+    - name: success-rate
+      interval: 30s
+      count: 4
+      failureLimit: 1
+      successCondition: result[0] >= 0.95
+      provider:
+        prometheus:
+          address: {{ .Values.api.rollout.analysis.prometheusAddress }}
+          query: |
+            sum(rate(http_requests_total{ {{ $sel }}, status!~"5.." }[1m]))
+            /
+            sum(rate(http_requests_total{ {{ $sel }} }[1m]))
+{{- end }}
