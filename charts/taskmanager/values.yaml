@@ -3,17 +3,27 @@
 nameOverride: ""
 fullnameOverride: ""
 
+metrics:
+  enabled: true
+  path: /metrics
+
 api:
-  replicaCount: 4
+  replicaCount: 5
+  failRate: "0"
   rollout:
     enabled: true
+    analysis:
+      enabled: true
+      prometheusAddress: http://kps-prometheus.monitoring:9090
+      selector: 'namespace="default", service="taskmanager-api"'
     steps:
-      - setWeight: 25
+      - setWeight: 20
       - pause: { duration: 30s }
-      - setWeight: 50
-      - pause: {}
-      - setWeight: 75
-      - pause: { duration: 20s }
+      - analysis:
+          templates:
+            - templateName: taskmanager-success-rate
+      - setWeight: 60
+      - pause: { duration: 30s }
   image:
     repository: tr1ton/taskmanager
     tag: "v1.1.0"
